@@ -3,13 +3,11 @@
 -- VERSION: v1.33 (EN)
 -- ============================================================
 -- CHANGELOG:
---   v1.33 - Balancing pass after the first real test with an AI
---          wingman: 98 missiles rolled against it, 51 disrupted (52%,
---          matching the 0.50 setting), and it survived ~5 min under a
---          very dense SAM barrage. Since that wingman ALSO runs DCS's
---          native ECM (Music ON), the scripted roll stacks on top of
---          a real jammer: WINGMAN_MISSILE_DISRUPT_CHANCE lowered from
---          0.50 to 0.35. The player's own Set 3 now logs every roll
+--   v1.33 - After the first real test with an AI wingman (98 missiles
+--          rolled against it, 51 disrupted = 52%, matching the 0.50
+--          setting), WINGMAN_MISSILE_DISRUPT_CHANCE was briefly lowered
+--          to 0.35 and then restored to 0.50 at the author's request
+--          (unchanged from v1.24-v1.32). The player's own Set 3 now logs every roll
 --          unconditionally ("<player> Set 3 - missile ... roll=...
 --          chance=... -> DISRUPT scheduled / failed"), same format as
 --          the wingman log, so both rates can be compared in dcs.log.
@@ -511,13 +509,13 @@ local MISSILE_DISRUPT_DELAY_MAX  = 5.0
 -- Wingman missile defense (v1.24) - SEPARATE from the player's Set 3
 -- above, so AI wingmen's survivability can be tuned on its own. Range
 -- is measured from the WINGMAN (the missile's target), not from the
--- player. Range/delay equal the player's values; CHANCE was lowered
--- from 0.50 to 0.35 in v1.33 after a real test (see changelog). Set it
--- back to 0.50 for the v1.24-v1.32 behavior.
+-- player. Defaults are identical to the player's values (a lower
+-- CHANCE, e.g. 0.30-0.35, was tried in v1.33 and reverted at the
+-- author's request - wingmen also run DCS's native ECM on top of it).
 -- Note: wingmen with "Music" ON already run DCS's NATIVE ECM, which
 -- degrades enemy tracking on its own; this extra roll stacks on top.
 local WINGMAN_MISSILE_DISRUPT_RANGE_NM  = 10
-local WINGMAN_MISSILE_DISRUPT_CHANCE    = 0.35  -- v1.33: was 0.50 (see changelog)
+local WINGMAN_MISSILE_DISRUPT_CHANCE    = 0.50
 local WINGMAN_MISSILE_DISRUPT_DELAY_MAX = 5.0
 
 -- ============================================================

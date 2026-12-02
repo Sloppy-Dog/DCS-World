@@ -125,7 +125,7 @@ Cockpit switches (step 2): look for
 Useful lines while flying (for tuning/feedback):
     F15E_JAMMER: weapon 'R-77' guidance=3 -> JAMMABLE        (once per type)
     F15E_JAMMER: <you> Set 3 - missile ... roll=0.31 chance=0.50 -> ...
-    F15E_JAMMER: wingman F15E - missile ... roll=0.12 chance=0.35 -> ...
+    F15E_JAMMER: wingman F15E - missile ... roll=0.12 chance=0.50 -> ...
 
 
 4. USING IT IN FLIGHT
@@ -179,7 +179,7 @@ mission):
   MISSILE_DISRUPT_RANGE_NM          10             your Set 3 range
   MISSILE_DISRUPT_CHANCE            0.50           your Set 3 chance
   WINGMAN_MISSILE_DISRUPT_RANGE_NM  10             wingman defense range
-  WINGMAN_MISSILE_DISRUPT_CHANCE    0.35           wingman defense chance
+  WINGMAN_MISSILE_DISRUPT_CHANCE    0.50           wingman defense chance
   HEAT_RATE_OFFENSIVE/SPOTON/DEFENSIVE             heat per set (%/s)
   HEAT_LOCKOUT_SEC                  90             overheat lockout
   WINGMAN_ECM_TYPES                 {"F-15ESE"}    wingman types with a
@@ -238,8 +238,8 @@ Full technical changelog: top of Scripts\F15E_Auto_Jammer.lua and of
 Scripts\Hooks\F15E_Jammer_AutoLoader.lua. Intermediate packages
 v1.23-v1.32 are kept in the "F15E_Auto_Jammer_archive" folder.
 
-v1.33  Balancing: wingman defense chance 0.50 -> 0.35 (it stacks on top
-       of DCS's native ECM); your own Set 3 rolls are now logged.
+v1.33  Your own Set 3 rolls are now logged (to compare with the
+       wingman's); README rewritten; old packages archived.
 v1.29-v1.32  Fixed the jammer silently not starting on the 2nd mission
        of a DCS session (loader guard survived between missions).
 v1.27-v1.28  Multiplayer: own jammer per human F-15E; own "Wingman EW"
